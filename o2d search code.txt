@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Compact Professional Sheet Manager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#eef2f7;
+padding:8px;
+font-size:12px;
+color:#111827;
+}
+
+.container{
+max-width:100%;
+margin:auto;
+}
+
+/* TOPBAR */
+
+.topbar{
+background:linear-gradient(135deg,#0F9D77,#0A6B55);
+padding:10px 14px;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:8px;
+box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+.topbar h1{
+font-size:18px;
+font-weight:800;
+color:#fff;
+}
+
+.badge{
+background:rgba(255,255,255,.15);
+padding:5px 10px;
+border-radius:999px;
+font-size:10px;
+font-weight:700;
+color:#fff;
+}
+
+/* CARD */
+
+.card{
+background:#fff;
+padding:8px;
+border-radius:12px;
+margin-bottom:8px;
+box-shadow:0 2px 10px rgba(0,0,0,.04);
+border:1px solid #edf0f4;
+}
+
+.connect-row{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+}
+
+input,select{
+height:34px;
+border:1px solid #d8dee8;
+border-radius:8px;
+padding:0 10px;
+font-size:12px;
+outline:none;
+background:#f9fbfd;
+font-weight:500;
+transition:.2s;
+}
+
+input:focus,
+select:focus{
+border-color:#0F9D77;
+background:#fff;
+}
+
+#sheetLink{
+flex:1;
+min-width:240px;
+}
+
+#sheetName{
+width:160px;
+}
+
+#savedSheets{
+width:170px;
+}
+
+button{
+height:34px;
+padding:0 14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:12px;
+font-weight:700;
+transition:.2s;
+}
+
+.btn-green{
+background:#0F9D77;
+color:#fff;
+}
+
+.btn-green:hover{
+background:#0b7e60;
+}
+
+.btn-red{
+background:#ef4444;
+color:#fff;
+}
+
+.btn-red:hover{
+background:#dc2626;
+}
+
+.status{
+margin-top:6px;
+font-size:11px;
+font-weight:600;
+color:#4b5563;
+}
+
+/* TOOLBAR */
+
+.toolbar{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+align-items:center;
+margin-bottom:8px;
+}
+
+.searchbox{
+position:relative;
+}
+
+#search{
+width:170px;
+}
+
+.suggestions{
+position:absolute;
+top:36px;
+left:0;
+width:100%;
+background:#fff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+display:none;
+z-index:999;
+max-height:220px;
+overflow-y:auto;
+border:1px solid #edf0f4;
+}
+
+.suggestions div{
+padding:8px 10px;
+border-bottom:1px solid #f3f4f6;
+cursor:pointer;
+font-size:11px;
+font-weight:500;
+}
+
+.suggestions div:hover{
+background:#f3faf7;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:6px;
+margin-bottom:8px;
+}
+
+.stat{
+background:#fff;
+padding:10px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.04);
+border:1px solid #edf0f4;
+position:relative;
+overflow:hidden;
+}
+
+.stat:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:4px;
+height:100%;
+background:#0F9D77;
+}
+
+.stat small{
+display:block;
+font-size:9px;
+font-weight:700;
+color:#6b7280;
+margin-bottom:4px;
+text-transform:uppercase;
+}
+
+.stat h2{
+font-size:20px;
+font-weight:800;
+line-height:1;
+}
+
+/* TABLE */
+
+.table-box{
+background:#fff;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,.04);
+border:1px solid #edf0f4;
+}
+
+.table-wrap{
+overflow:auto;
+max-height:82vh;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+min-width:1500px;
+}
+
+th{
+background:#f8fafc;
+padding:8px 8px;
+font-size:10px;
+text-align:left;
+position:sticky;
+top:0;
+z-index:99;
+border-bottom:1px solid #e5e7eb;
+white-space:nowrap;
+font-weight:800;
+color:#374151;
+text-transform:uppercase;
+}
+
+td{
+padding:6px 8px;
+font-size:11px;
+border-bottom:1px solid #f1f5f9;
+white-space:nowrap;
+font-weight:500;
+line-height:1.2;
+}
+
+tr:hover td{
+background:#f9fcfb;
+}
+
+/* STATUS */
+
+.status-pill{
+padding:4px 8px;
+border-radius:999px;
+font-size:10px;
+font-weight:800;
+display:inline-block;
+}
+
+.delivered{
+background:#dcfce7;
+color:#166534;
+}
+
+.pending{
+background:#fef3c7;
+color:#92400e;
+}
+
+.partial{
+background:#dbeafe;
+color:#1d4ed8;
+}
+
+.cancelled{
+background:#fee2e2;
+color:#b91c1c;
+}
+
+.qty-green{
+font-weight:800;
+color:#15803d;
+}
+
+.qty-red{
+font-weight:800;
+color:#dc2626;
+}
+
+.loading{
+padding:40px;
+text-align:center;
+font-size:15px;
+color:#6b7280;
+font-weight:700;
+}
+
+@media(max-width:768px){
+
+.connect-row,
+.toolbar{
+flex-direction:column;
+}
+
+#sheetName,
+#search,
+#savedSheets{
+width:100%;
+}
+
+button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topbar">
+<h1>📋 Sheet Manager</h1>
+<div class="badge" id="badge">Ready</div>
+</div>
+
+<div class="card">
+
+<div class="connect-row">
+
+<select id="savedSheets" onchange="selectSavedSheet()">
+<option value="">Saved Sheets</option>
+</select>
+
+<input
+type="text"
+id="sheetLink"
+placeholder="Google Sheet Link"
+/>
+
+<input
+type="text"
+id="sheetName"
+placeholder="Sheet Name"
+/>
+
+<button class="btn-green" onclick="saveCurrentSheet()">
+Save
+</button>
+
+<button class="btn-green" onclick="loadSheet()">
+Load
+</button>
+
+<button class="btn-red" onclick="deleteSavedSheet()">
+Delete
+</button>
+
+</div>
+
+<div class="status" id="status">
+Google Sheet public honi chahiye
+</div>
+
+</div>
+
+<div class="toolbar">
+
+<div class="searchbox">
+
+<input
+type="text"
+id="search"
+placeholder="Search..."
+oninput="searchData()"
+/>
+
+<div class="suggestions" id="suggestions"></div>
+
+</div>
+
+<select id="filterB" onchange="searchData()">
+<option value="">Cust PO</option>
+</select>
+
+<select id="filterD" onchange="searchData()">
+<option value="">Company</option>
+</select>
+
+<select id="filterG" onchange="searchData()">
+<option value="">Send Item</option>
+</select>
+
+<select id="filterK" onchange="searchData()">
+<option value="">Pending Item</option>
+</select>
+
+<select id="filterQ" onchange="searchData()">
+<option value="">Status</option>
+</select>
+
+<button class="btn-red" onclick="clearFilters()">
+Reset
+</button>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<small>Total Rows</small>
+<h2 id="totalRows">0</h2>
+</div>
+
+<div class="stat">
+<small>Total Qty</small>
+<h2 id="totalQty">0</h2>
+</div>
+
+<div class="stat">
+<small>Send Qty</small>
+<h2 id="sendQty">0</h2>
+</div>
+
+<div class="stat">
+<small>Pending Qty</small>
+<h2 id="pendingQty">0</h2>
+</div>
+
+<div class="stat">
+<small>Filtered</small>
+<h2 id="filteredRows">0</h2>
+</div>
+
+</div>
+
+<div class="table-box">
+
+<div class="table-wrap">
+
+<table>
+
+<thead id="thead"></thead>
+
+<tbody id="tbody">
+
+<tr>
+<td class="loading">
+Load Google Sheet...
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let originalData = [];
+let headers = [];
+let savedSheets = [];
+
+/* AUTO LOAD */
+
+window.onload = ()=>{
+
+loadSavedSheets();
+
+const last =
+localStorage.getItem("lastSheet");
+
+if(last){
+
+const obj = JSON.parse(last);
+
+document.getElementById("sheetLink").value =
+obj.link;
+
+document.getElementById("sheetName").value =
+obj.name;
+
+loadSheet();
+
+}
+
+};
+
+/* SAVE CURRENT */
+
+function saveCurrentSheet(){
+
+const link =
+document.getElementById("sheetLink").value.trim();
+
+const name =
+document.getElementById("sheetName").value.trim();
+
+if(!link || !name){
+
+alert("Link aur Sheet Name daalo");
+
+return;
+
+}
+
+savedSheets =
+JSON.parse(
+localStorage.getItem("savedSheets") || "[]"
+);
+
+const already =
+savedSheets.find(
+x=>x.link===link && x.name===name
+);
+
+if(already){
+
+alert("Already Saved");
+
+return;
+
+}
+
+savedSheets.push({
+link:link,
+name:name
+});
+
+localStorage.setItem(
+"savedSheets",
+JSON.stringify(savedSheets)
+);
+
+loadSavedSheets();
+
+alert("Sheet Saved");
+
+}
+
+/* LOAD SAVED LIST */
+
+function loadSavedSheets(){
+
+savedSheets =
+JSON.parse(
+localStorage.getItem("savedSheets") || "[]"
+);
+
+const select =
+document.getElementById("savedSheets");
+
+select.innerHTML =
+`<option value="">Saved Sheets</option>`;
+
+savedSheets.forEach((s,index)=>{
+
+select.innerHTML +=
+`
+<option value="${index}">
+${s.name}
+</option>
+`;
+
+});
+
+}
+
+/* SELECT SAVED */
+
+function selectSavedSheet(){
+
+const index =
+document.getElementById("savedSheets").value;
+
+if(index==="") return;
+
+const obj = savedSheets[index];
+
+document.getElementById("sheetLink").value =
+obj.link;
+
+document.getElementById("sheetName").value =
+obj.name;
+
+loadSheet();
+
+}
+
+/* DELETE */
+
+function deleteSavedSheet(){
+
+const index =
+document.getElementById("savedSheets").value;
+
+if(index===""){
+
+alert("Select saved sheet");
+
+return;
+
+}
+
+savedSheets.splice(index,1);
+
+localStorage.setItem(
+"savedSheets",
+JSON.stringify(savedSheets)
+);
+
+loadSavedSheets();
+
+document.getElementById("savedSheets").value="";
+
+alert("Deleted");
+
+}
+
+/* EXTRACT ID */
+
+function extractSheetId(url){
+
+if(url.includes("/d/")){
+
+return url.split("/d/")[1].split("/")[0];
+
+}
+
+return url;
+
+}
+
+/* LOAD SHEET */
+
+async function loadSheet(){
+
+const link =
+document.getElementById("sheetLink").value.trim();
+
+const sheetName =
+document.getElementById("sheetName").value.trim();
+
+if(!link || !sheetName){
+
+alert("Sheet link aur name daalo");
+
+return;
+
+}
+
+const sheetId = extractSheetId(link);
+
+document.getElementById("badge").innerHTML =
+"Loading...";
+
+try{
+
+const url =
+`https://opensheet.elk.sh/${sheetId}/${encodeURIComponent(sheetName)}`;
+
+const res = await fetch(url);
+
+const data = await res.json();
+
+if(!Array.isArray(data) || !data.length){
+
+throw new Error();
+
+}
+
+localStorage.setItem(
+"lastSheet",
+JSON.stringify({
+link:link,
+name:sheetName
+})
+);
+
+originalData = data;
+
+headers = Object.keys(data[0]);
+
+renderTable(data);
+
+buildFilters();
+
+updateStats(data);
+
+document.getElementById("badge").innerHTML =
+"✓ Loaded";
+
+document.getElementById("status").innerHTML =
+`${data.length} rows loaded`;
+
+}catch(err){
+
+document.getElementById("badge").innerHTML =
+"Error";
+
+document.getElementById("status").innerHTML =
+"Sheet public karo ya sheet name check karo";
+
+}
+
+}
+
+/* COLUMN */
+
+function getCol(index){
+
+return headers[index] || "";
+
+}
+
+/* TABLE */
+
+function renderTable(data){
+
+const thead =
+document.getElementById("thead");
+
+const tbody =
+document.getElementById("tbody");
+
+thead.innerHTML = "";
+tbody.innerHTML = "";
+
+if(!data.length){
+
+tbody.innerHTML =
+`<tr><td class="loading">No Data</td></tr>`;
+
+return;
+
+}
+
+let h = "<tr><th>#</th>";
+
+headers.forEach(head=>{
+
+h += `<th>${head}</th>`;
+
+});
+
+h += "</tr>";
+
+thead.innerHTML = h;
+
+const statusCol = getCol(16);
+const sendCol = getCol(7);
+const pendingCol = getCol(11);
+
+data.forEach((row,index)=>{
+
+let tr = `<tr><td>${index+1}</td>`;
+
+headers.forEach(head=>{
+
+let raw = row[head];
+
+if(raw===undefined || raw===null || raw===""){
+
+raw = "0";
+
+}
+
+let value = raw;
+
+if(head===statusCol){
+
+const v =
+String(value).toLowerCase();
+
+let cls = "pending";
+
+if(v.includes("deliver"))
+cls = "delivered";
+
+if(v.includes("partial"))
+cls = "partial";
+
+if(v.includes("cancel"))
+cls = "cancelled";
+
+value =
+`<span class="status-pill ${cls}">
+${raw}
+</span>`;
+
+}
+
+if(head===sendCol){
+
+value =
+`<span class="qty-green">
+${Number(raw||0).toLocaleString()}
+</span>`;
+
+}
+
+if(head===pendingCol){
+
+value =
+`<span class="qty-red">
+${Number(raw||0).toLocaleString()}
+</span>`;
+
+}
+
+tr += `
+<td title="${raw}">
+${value}
+</td>
+`;
+
+});
+
+tr += "</tr>";
+
+tbody.innerHTML += tr;
+
+});
+
+}
+
+/* FILTERS */
+
+function buildFilters(){
+
+fillFilter("filterB",1);
+fillFilter("filterD",3);
+fillFilter("filterG",6);
+fillFilter("filterK",10);
+fillFilter("filterQ",16);
+
+}
+
+function fillFilter(id,index){
+
+const select =
+document.getElementById(id);
+
+const first =
+select.options[0].text;
+
+const col =
+getCol(index);
+
+if(!col) return;
+
+const values =
+[
+...new Set(
+originalData
+.map(r=>r[col])
+.filter(v=>v && v.trim()!=="")
+)
+];
+
+select.innerHTML =
+`<option value="">${first}</option>`;
+
+values.sort().forEach(v=>{
+
+select.innerHTML +=
+`<option value="${v}">
+${v}
+</option>`;
+
+});
+
+}
+
+/* SEARCH */
+
+function searchData(){
+
+const text =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+const filters = {
+1:document.getElementById("filterB").value,
+3:document.getElementById("filterD").value,
+6:document.getElementById("filterG").value,
+10:document.getElementById("filterK").value,
+16:document.getElementById("filterQ").value
+};
+
+const filtered =
+originalData.filter(row=>{
+
+const searchMatch =
+Object.values(row).some(v=>
+String(v)
+.toLowerCase()
+.includes(text)
+);
+
+let filterMatch = true;
+
+for(let key in filters){
+
+const val = filters[key];
+
+if(val){
+
+const col = getCol(Number(key));
+
+if(row[col]!==val){
+
+filterMatch = false;
+
+}
+
+}
+
+}
+
+return searchMatch && filterMatch;
+
+});
+
+renderTable(filtered);
+
+updateStats(filtered);
+
+buildSuggestions(text);
+
+}
+
+/* SUGGESTIONS */
+
+function buildSuggestions(text){
+
+const suggestions =
+document.getElementById("suggestions");
+
+if(!text){
+
+suggestions.style.display = "none";
+
+return;
+
+}
+
+let matches = [];
+
+originalData.forEach(row=>{
+
+Object.values(row).forEach(val=>{
+
+const v = String(val);
+
+if(
+v.toLowerCase().includes(text)
+&& !matches.includes(v)
+&& v.trim()!==""
+){
+
+matches.push(v);
+
+}
+
+});
+
+});
+
+suggestions.innerHTML = "";
+
+matches.slice(0,10).forEach(item=>{
+
+const div =
+document.createElement("div");
+
+div.innerHTML = item;
+
+div.onclick = ()=>{
+
+document.getElementById("search").value =
+item;
+
+suggestions.style.display = "none";
+
+searchData();
+
+};
+
+suggestions.appendChild(div);
+
+});
+
+suggestions.style.display =
+matches.length ? "block" : "none";
+
+}
+
+/* STATS */
+
+function updateStats(data){
+
+document.getElementById("totalRows").innerHTML =
+originalData.length.toLocaleString();
+
+document.getElementById("filteredRows").innerHTML =
+data.length.toLocaleString();
+
+const colF = getCol(5);
+const colH = getCol(7);
+const colL = getCol(11);
+
+let totalQty = 0;
+let sendQty = 0;
+let pendingQty = 0;
+
+data.forEach(r=>{
+
+totalQty +=
+Number(
+String(r[colF] || 0).replace(/,/g,'')
+) || 0;
+
+sendQty +=
+Number(
+String(r[colH] || 0).replace(/,/g,'')
+) || 0;
+
+pendingQty +=
+Number(
+String(r[colL] || 0).replace(/,/g,'')
+) || 0;
+
+});
+
+document.getElementById("totalQty").innerHTML =
+totalQty.toLocaleString();
+
+document.getElementById("sendQty").innerHTML =
+sendQty.toLocaleString();
+
+document.getElementById("pendingQty").innerHTML =
+pendingQty.toLocaleString();
+
+}
+
+/* CLEAR */
+
+function clearFilters(){
+
+document.getElementById("search").value = "";
+
+document.getElementById("filterB").value = "";
+
+document.getElementById("filterD").value = "";
+
+document.getElementById("filterG").value = "";
+
+document.getElementById("filterK").value = "";
+
+document.getElementById("filterQ").value = "";
+
+searchData();
+
+}
+
+</script>
+
+</body>
+</html>
+shaambhavi manufacturers pvt. ltd
